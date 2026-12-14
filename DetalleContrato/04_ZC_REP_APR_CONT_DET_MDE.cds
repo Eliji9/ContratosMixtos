@@ -91,18 +91,10 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.identification: [{ position: 136 }]
   PosicionPedido;
 
-  // NUEVOS: documentos generados por los jobs
+  // Documento de material (entrada 101: MIGO o la generada por la hoja de servicio)
   @UI.lineItem:       [{ position: 140, importance: #HIGH }]
   @UI.identification: [{ position: 140 }]
-  MblnrMigo;
-
-  @UI.lineItem:       [{ position: 150, importance: #HIGH }]
-  @UI.identification: [{ position: 150 }]
-  MblnrServicio;
-
-  @UI.lineItem:       [{ position: 160, importance: #MEDIUM }]
-  @UI.identification: [{ position: 160 }]
-  HojaServicio;
+  DocMaterial;
 
   @UI.hidden: true
   CreatedBy;

@@ -11,7 +11,6 @@ se leen del historial del pedido (`I_PurchaseOrderHistoryAPI01`), también para 
 | 1 | `ZTMM_DET_CONT` | Tabla | Quitar `MBLNR_MIGO` y `MBLNR_SERV` (si se crearon) + SE14 | — |
 | 2 | `ZCL_MIG_OC_CONTRATOS_MIXTOS` | Clase | Quitar el `UPDATE` de documentos (si se agregó) | — |
 | 3 | `ZI_REP_APR_CONT_HIST_WE` | Data Definition | Nuevo | DetalleContrato/06 |
-| 4 | `ZI_REP_APR_CONT_HIST_SES` | Data Definition | Nuevo | DetalleContrato/07 |
 | 4b | `ZI_REP_APR_CONT_DET_BASE` | Data Definition | Nuevo (pos. pedido = PO_ITEM / 10) | DetalleContrato/08 |
 | 5 | `ZI_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/02 |
 | 6 | `ZC_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/03 |

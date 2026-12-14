@@ -46,12 +46,8 @@ define view entity ZC_REP_APR_CONT_DET
       @EndUserText.label: 'Nombre del material'
       NombreMaterial,
 
-      @EndUserText.label: 'Doc. material MIGO'
-      MblnrMigo,
-      @EndUserText.label: 'Doc. material servicio'
-      MblnrServicio,
-      @EndUserText.label: 'Hoja de servicio'
-      HojaServicio,
+      @EndUserText.label: 'Doc. material'
+      DocMaterial,
 
       CreatedBy,
       CreatedAt,

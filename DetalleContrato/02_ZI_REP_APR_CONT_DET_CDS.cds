@@ -19,8 +19,6 @@ define view entity ZI_REP_APR_CONT_DET
     // Historial del pedido (Tier 1: I_PurchaseOrderHistoryAPI01)
     left outer to one join ZI_REP_APR_CONT_HIST_WE  as We  on  We.PurchaseOrder     = Cab.ebeln
                                                           and We.PurchaseOrderItem = Det.PosPedido
-    left outer to one join ZI_REP_APR_CONT_HIST_SES as Ses on  Ses.PurchaseOrder     = Cab.ebeln
-                                                          and Ses.PurchaseOrderItem = Det.PosPedido
 {
       // Llave técnica: todos los campos de posición/imputación
   key Det.consecutivo       as Consecutivo,
@@ -53,11 +51,9 @@ define view entity ZI_REP_APR_CONT_DET
       PoItm.Material        as Material,
       cast( coalesce( Txt.ProductName, PoItm.PurchaseOrderItemText ) as abap.char(40) ) as NombreMaterial,
 
-      // Documentos leídos del historial del pedido (funciona también para
-      // consecutivos antiguos, sin depender de MBLNR_MIGO / MBLNR_SERV)
-      case when Ses.HojaServicio is null then We.DocMaterial end as MblnrMigo,
-      case when Ses.HojaServicio is not null then We.DocMaterial end as MblnrServicio,
-      Ses.HojaServicio      as HojaServicio,
+      // Documento de material 101 leído del historial del pedido
+      // (funciona también para consecutivos antiguos)
+      We.DocMaterial        as DocMaterial,
 
       Det.createdby         as CreatedBy,
       Det.createdat         as CreatedAt,
