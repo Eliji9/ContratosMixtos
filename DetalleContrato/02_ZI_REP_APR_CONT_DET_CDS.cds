@@ -1,40 +1,52 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Detalle de contratos mixtos - Básica'
 @Metadata.ignorePropagatedAnnotations: true
+/*+[hideWarning] { "IDS" : [ "CARDINALITY_CHECK" ] } */
 define view entity ZI_REP_APR_CONT_DET
-  as select from ztmm_det_cont
+  as select from ztmm_det_cont as Det
+
+    // Cabecera: aquí está el pedido de compra real (en el detalle EBELN es el contrato)
+    left outer to one join ztmm_h_cot              as Cab on  Cab.zcont_consec = Det.consecutivo
+
+    // Historial del pedido (Tier 1: I_PurchaseOrderHistoryAPI01)
+    left outer to one join ZI_REP_APR_CONT_HIST_WE  as We  on  We.PurchaseOrder     = Cab.ebeln
+                                                          and We.PurchaseOrderItem = Det.ebelp
+    left outer to one join ZI_REP_APR_CONT_HIST_SES as Ses on  Ses.PurchaseOrder     = Cab.ebeln
+                                                          and Ses.PurchaseOrderItem = Det.ebelp
 {
-      // Llave técnica: incluye todos los campos de posición/imputación
-      // para que cada fila sea única aunque la llave de la tabla sea menor
-  key consecutivo       as Consecutivo,
-  key pais              as Pais,
-  key ebelp             as Ebelp,
-  key posicion          as Posicion,
-  key po_item           as PoItem,
-  key sub_item          as SubItem,
-  key serial_num        as SerialNum,
+      // Llave técnica: todos los campos de posición/imputación
+  key Det.consecutivo       as Consecutivo,
+  key Det.pais              as Pais,
+  key Det.ebelp             as Ebelp,
+  key Det.posicion          as Posicion,
+  key Det.po_item           as PoItem,
+  key Det.sub_item          as SubItem,
+  key Det.serial_num        as SerialNum,
 
-      tipo_imputacion   as TipoImputacion,
-      distribucion      as Distribucion,
-      unit_field        as UnitField,
+      Det.tipo_imputacion   as TipoImputacion,
+      Det.distribucion      as Distribucion,
+      Det.unit_field        as UnitField,
       @Semantics.quantity.unitOfMeasure: 'UnitField'
-      cantidad          as Cantidad,
-      moneda            as Moneda,
+      Det.cantidad          as Cantidad,
+      Det.moneda            as Moneda,
       @Semantics.amount.currencyCode: 'Moneda'
-      precio            as Precio,
-      iva               as Iva,
-      centro_costos     as CentroCostos,
-      indicador_pep     as IndicadorPep,
-      num_solped        as NumSolped,
-      num_pos_solped    as NumPosSolped,
-      ebeln             as Ebeln,
+      Det.precio            as Precio,
+      Det.iva               as Iva,
+      Det.centro_costos     as CentroCostos,
+      Det.indicador_pep     as IndicadorPep,
+      Det.num_solped        as NumSolped,
+      Det.num_pos_solped    as NumPosSolped,
+      Det.ebeln             as Contrato,
+      Cab.ebeln             as PedidoCompra,
 
-      // NUEVOS
-      mblnr_migo        as MblnrMigo,
-      mblnr_serv        as MblnrServicio,
+      // Documentos leídos del historial del pedido (funciona también para
+      // consecutivos antiguos, sin depender de MBLNR_MIGO / MBLNR_SERV)
+      case when Ses.HojaServicio is null then We.DocMaterial end as MblnrMigo,
+      case when Ses.HojaServicio is not null then We.DocMaterial end as MblnrServicio,
+      Ses.HojaServicio      as HojaServicio,
 
-      createdby         as CreatedBy,
-      createdat         as CreatedAt,
-      lastchangedby     as LastChangedBy,
-      lastchangedat     as LastChangedAt
+      Det.createdby         as CreatedBy,
+      Det.createdat         as CreatedAt,
+      Det.lastchangedby     as LastChangedBy,
+      Det.lastchangedat     as LastChangedAt
 }

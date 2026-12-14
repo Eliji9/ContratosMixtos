@@ -75,7 +75,10 @@ annotate entity ZC_REP_APR_CONT_DET with
   NumPosSolped;
 
   @UI.identification: [{ position: 130 }]
-  Ebeln;
+  Contrato;
+
+  @UI.identification: [{ position: 135 }]
+  PedidoCompra;
 
   // NUEVOS: documentos generados por los jobs
   @UI.lineItem:       [{ position: 140, importance: #HIGH }]
@@ -85,6 +88,10 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.lineItem:       [{ position: 150, importance: #HIGH }]
   @UI.identification: [{ position: 150 }]
   MblnrServicio;
+
+  @UI.lineItem:       [{ position: 160, importance: #MEDIUM }]
+  @UI.identification: [{ position: 160 }]
+  HojaServicio;
 
   @UI.hidden: true
   CreatedBy;

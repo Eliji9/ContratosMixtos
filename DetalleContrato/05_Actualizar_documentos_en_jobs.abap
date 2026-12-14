@@ -1,4 +1,10 @@
 *======================================================================
+* YA NO ES NECESARIO para el reporte.
+* Desde la versión con ZI_REP_APR_CONT_HIST_WE / _SES, el reporte lee los
+* documentos directamente del historial del pedido (I_PurchaseOrderHistoryAPI01).
+* Este UPDATE solo sirve si además quieren guardar el dato en ZTMM_DET_CONT.
+*======================================================================
+*======================================================================
 * Guardar el documento de material en ZTMM_DET_CONT cuando el job
 * (ZCL_MIG_OC_CONTRATOS_MIXTOS) crea la MIGO 101 o la hoja de servicio
 * SIN error. Va en la rama de éxito, después del COMMIT del documento.
