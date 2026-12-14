@@ -13,6 +13,15 @@ annotate entity ZC_REP_APR_CONT with
     label: 'Detalle de solicitud Contratos Mixtos',
     position: 10
   },
+  // NUEVO: tabla con el detalle del contrato (ZTMM_DET_CONT)
+  {
+    id: 'idDetalleContrato',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Detalle del contrato',
+    position: 15,
+    targetElement: '_Detalle'
+  },
   // NUEVO: tabla de errores en el Object Page
   {
     id: 'idTrazabilidadErrores',

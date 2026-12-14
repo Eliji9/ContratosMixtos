@@ -9,6 +9,10 @@ define root view entity ZC_REP_APR_CONT
 
   // NUEVO: navegación de solo lectura al log de errores (no forma parte del BO)
   association [0..*] to ZC_CON_MIX_LOG as _Errores on _Errores.ZcontConsec = $projection.ZcontConsec
+
+  // NUEVO: navegación de solo lectura al detalle del contrato (ZTMM_DET_CONT)
+  association [0..*] to ZC_REP_APR_CONT_DET as _Detalle on  _Detalle.Consecutivo = $projection.ZcontConsec
+                                                        and _Detalle.Pais        = $projection.Land1
 {
       @UI.selectionField: [{position: 30}]
       @Search.defaultSearchElement: true
@@ -102,5 +106,6 @@ define root view entity ZC_REP_APR_CONT
 
       /* Associations */
       _Supplier,
-      _Errores
+      _Errores,
+      _Detalle
 }

@@ -6,7 +6,7 @@ define view entity ZI_CON_MIX_LOG_SUM
 {
   key zcont_consec                 as ZcontConsec,
       count( distinct exec_uuid )  as NumErrores,
-      max( created_at )            as UltimaFecha
+      cast( max( created_at ) as tzntstmpl preserving type ) as UltimaFecha
 }
 group by
   zcont_consec

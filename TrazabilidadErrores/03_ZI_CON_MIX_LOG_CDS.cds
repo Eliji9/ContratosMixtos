@@ -24,5 +24,5 @@ define view entity ZI_CON_MIX_LOG
       msgno        as Msgno,
       mensaje      as Mensaje,
       created_by   as CreatedBy,
-      created_at   as CreatedAt
+      cast( created_at as tzntstmpl preserving type ) as CreatedAt
 }
