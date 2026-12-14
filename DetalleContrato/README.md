@@ -1,23 +1,23 @@
 # Detalle del contrato – Reporte de estatus Contratos Mixtos
 
-Agrega al Object Page del reporte (`ZUI_REP_APR_CONT_O4`) la sección **Detalle del contrato**
-con las posiciones de `ZTMM_DET_CONT`, incluidos los nuevos documentos de material
-(MIGO 101 y hoja de servicio).
+Sección **Detalle del contrato** en el Object Page del reporte (`ZUI_REP_APR_CONT_O4`) con las
+posiciones de `ZTMM_DET_CONT`. Los documentos de material (MIGO y servicio) y la hoja de servicio
+se leen del historial del pedido (`I_PurchaseOrderHistoryAPI01`), también para consecutivos antiguos.
 
-## Orden
+## Orden de ajuste / creación
 
-| # | Objeto | Acción | Archivo |
-|---|--------|--------|---------|
-| 1 | `ZTMM_DET_CONT` | Opcional: ya no se usan para el reporte (los documentos salen del historial) | DetalleContrato/01 |
-| 2a | `ZI_REP_APR_CONT_HIST_WE` | Nuevo (Data Definition) – doc. material 101 por posición | DetalleContrato/06 |
-| 2b | `ZI_REP_APR_CONT_HIST_SES` | Nuevo (Data Definition) – hoja de servicio por posición | DetalleContrato/07 |
-| 2 | `ZI_REP_APR_CONT_DET` | Nuevo (Data Definition) – lee cabecera + historial del pedido | DetalleContrato/02 |
-| 3 | `ZC_REP_APR_CONT_DET` | Nuevo (Data Definition) | DetalleContrato/03 |
-| 4 | `ZC_REP_APR_CONT_DET` | Nuevo (Metadata Extension) | DetalleContrato/04 |
-| 5 | `ZC_REP_APR_CONT` | Modificar: asociación `_Detalle` | TrazabilidadErrores/09 |
-| 6 | `ZC_REP_APR_CONT` (MDE) | Modificar: faceta "Detalle del contrato" | TrazabilidadErrores/13 |
-| 7 | `ZUI_REP_APR_CONT` | Modificar: `expose ZC_REP_APR_CONT_DET` | TrazabilidadErrores/14 |
-| 8 | `ZUI_REP_APR_CONT_O4` | Verificar entidad; si no aparece, Unpublish → Publish | — |
-| 9 | `ZCL_MIG_OC_CONTRATOS_MIXTOS` | Opcional: UPDATE de documentos (no necesario para el reporte) | DetalleContrato/05 |
-
-Corrección incluida: `ZI_CON_MIX_LOG` y `ZI_CON_MIX_LOG_SUM` (TrazabilidadErrores/03 y 04) exponen la fecha como `TZNTSTMPL` para que Fiori la muestre como fecha/hora.
+| # | Objeto | Tipo | Acción | Archivo |
+|---|--------|------|--------|---------|
+| 1 | `ZTMM_DET_CONT` | Tabla | Quitar `MBLNR_MIGO` y `MBLNR_SERV` (si se crearon) + SE14 | — |
+| 2 | `ZCL_MIG_OC_CONTRATOS_MIXTOS` | Clase | Quitar el `UPDATE` de documentos (si se agregó) | — |
+| 3 | `ZI_REP_APR_CONT_HIST_WE` | Data Definition | Nuevo | DetalleContrato/06 |
+| 4 | `ZI_REP_APR_CONT_HIST_SES` | Data Definition | Nuevo | DetalleContrato/07 |
+| 5 | `ZI_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/02 |
+| 6 | `ZC_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/03 |
+| 7 | `ZC_REP_APR_CONT_DET` | Metadata Extension | Nuevo / reemplazar | DetalleContrato/04 |
+| 8 | `ZC_REP_APR_CONT` | Data Definition | Reemplazar (asociación `_Detalle`) | TrazabilidadErrores/09 |
+| 9 | `ZC_REP_APR_CONT` | Metadata Extension | Reemplazar (faceta "Detalle del contrato") | TrazabilidadErrores/13 |
+| 10 | `ZUI_REP_APR_CONT` | Service Definition | Reemplazar (`expose ZC_REP_APR_CONT_DET`) | TrazabilidadErrores/14 |
+| 11 | `ZUI_REP_APR_CONT_O4` | Service Binding | Verificar entidades; si falta, Unpublish → Publish | — |
+| 12 | `ZI_CON_MIX_LOG` | Data Definition | Reemplazar (fecha como TZNTSTMPL) | TrazabilidadErrores/03 |
+| 13 | `ZI_CON_MIX_LOG_SUM` | Data Definition | Reemplazar (fecha como TZNTSTMPL) | TrazabilidadErrores/04 |
