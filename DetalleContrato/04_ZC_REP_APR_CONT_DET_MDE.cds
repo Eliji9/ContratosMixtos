@@ -16,8 +16,8 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.hidden: true
   Pais;
 
-  @UI.lineItem:       [{ position: 10, importance: #HIGH, label: 'Posición' }]
-  @UI.identification: [{ position: 10, label: 'Posición' }]
+  @UI.lineItem:       [{ position: 10, importance: #HIGH, label: 'Pos. contrato' }]
+  @UI.identification: [{ position: 10, label: 'Pos. contrato' }]
   Ebelp;
 
   @UI.hidden: true
@@ -87,6 +87,9 @@ annotate entity ZC_REP_APR_CONT_DET with
 
   @UI.identification: [{ position: 135 }]
   PedidoCompra;
+
+  @UI.identification: [{ position: 136 }]
+  PosicionPedido;
 
   // NUEVOS: documentos generados por los jobs
   @UI.lineItem:       [{ position: 140, importance: #HIGH }]

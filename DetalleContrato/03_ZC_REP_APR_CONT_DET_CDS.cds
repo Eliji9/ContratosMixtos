@@ -39,6 +39,8 @@ define view entity ZC_REP_APR_CONT_DET
       Contrato,
       @EndUserText.label: 'Pedido de compra'
       PedidoCompra,
+      @EndUserText.label: 'Posición pedido'
+      PosicionPedido,
       @EndUserText.label: 'Material'
       Material,
       @EndUserText.label: 'Nombre del material'
