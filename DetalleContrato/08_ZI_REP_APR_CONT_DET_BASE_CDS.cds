@@ -15,7 +15,7 @@ define view entity ZI_REP_APR_CONT_DET_BASE
   key sub_item,
   key serial_num,
 
-      cast( division( cast( po_item as abap.int4 ), 10, 0 ) as abap.numc(5) ) as PosPedido,
+      cast( div( cast( po_item as abap.int4 ), 10 ) as abap.numc(5) ) as PosPedido,
 
       tipo_imputacion,
       distribucion,
