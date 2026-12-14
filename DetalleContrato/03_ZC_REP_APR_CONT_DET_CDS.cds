@@ -35,7 +35,7 @@ define view entity ZC_REP_APR_CONT_DET
       NumSolped,
       @EndUserText.label: 'Pos. solicitud'
       NumPosSolped,
-      @EndUserText.label: 'Pedido de compra'
+      @EndUserText.label: 'Contrato'   // en ZTMM_DET_CONT EBELN guarda el contrato
       Ebeln,
 
       @EndUserText.label: 'Doc. material MIGO'

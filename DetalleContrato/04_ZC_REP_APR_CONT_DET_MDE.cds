@@ -2,7 +2,7 @@
 @UI.headerInfo: { typeName: 'Posición',
                   typeNamePlural: 'Detalle del contrato',
                   title:       { type: #STANDARD, value: 'Ebelp' },
-                  description: { type: #STANDARD, value: 'Ebeln' } }
+                  description: { type: #STANDARD, value: 'TipoImputacion' } }
 @UI.presentationVariant: [{ sortOrder: [{ by: 'Ebelp',     direction: #ASC },
                                         { by: 'SerialNum', direction: #ASC }],
                             visualizations: [{ type: #AS_LINEITEM }] }]
