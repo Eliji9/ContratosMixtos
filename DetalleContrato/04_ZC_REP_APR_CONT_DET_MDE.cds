@@ -23,6 +23,14 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.hidden: true
   Posicion;
 
+  @UI.lineItem:       [{ position: 12, importance: #HIGH }]
+  @UI.identification: [{ position: 12 }]
+  Material;
+
+  @UI.lineItem:       [{ position: 14, importance: #HIGH }]
+  @UI.identification: [{ position: 14 }]
+  NombreMaterial;
+
   @UI.lineItem:       [{ position: 20, importance: #LOW, label: 'Pos. pedido' }]
   @UI.identification: [{ position: 20, label: 'Pos. pedido' }]
   PoItem;

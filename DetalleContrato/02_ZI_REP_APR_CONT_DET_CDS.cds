@@ -8,6 +8,13 @@ define view entity ZI_REP_APR_CONT_DET
     // Cabecera: aquí está el pedido de compra real (en el detalle EBELN es el contrato)
     left outer to one join ztmm_h_cot              as Cab on  Cab.zcont_consec = Det.consecutivo
 
+    // Posición del pedido: material y texto (Tier 1: I_PurchaseOrderItemAPI01)
+    left outer to one join I_PurchaseOrderItemAPI01 as PoItm on  PoItm.PurchaseOrder     = Cab.ebeln
+                                                            and PoItm.PurchaseOrderItem = Det.ebelp
+    // Nombre del material en el idioma del usuario (Tier 1: I_ProductText)
+    left outer to one join I_ProductText            as Txt   on  Txt.Product  = PoItm.Material
+                                                            and Txt.Language = $session.system_language
+
     // Historial del pedido (Tier 1: I_PurchaseOrderHistoryAPI01)
     left outer to one join ZI_REP_APR_CONT_HIST_WE  as We  on  We.PurchaseOrder     = Cab.ebeln
                                                           and We.PurchaseOrderItem = Det.ebelp
@@ -38,6 +45,11 @@ define view entity ZI_REP_APR_CONT_DET
       Det.num_pos_solped    as NumPosSolped,
       Det.ebeln             as Contrato,
       Cab.ebeln             as PedidoCompra,
+
+      // Material de la posición del pedido; si no tiene texto en el idioma
+      // del usuario se muestra el texto de la posición del pedido
+      PoItm.Material        as Material,
+      cast( coalesce( Txt.ProductName, PoItm.PurchaseOrderItemText ) as abap.char(40) ) as NombreMaterial,
 
       // Documentos leídos del historial del pedido (funciona también para
       // consecutivos antiguos, sin depender de MBLNR_MIGO / MBLNR_SERV)
