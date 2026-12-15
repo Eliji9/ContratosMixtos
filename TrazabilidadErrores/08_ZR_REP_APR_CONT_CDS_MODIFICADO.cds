@@ -62,7 +62,7 @@ define root view entity ZR_REP_APR_CONT
       @EndUserText.label: 'Precio total'
       @Semantics.amount.currencyCode: 'Waers'
       cast( coalesce( _Tot.PrecioTotal, cast( ZR_TMM_H_COT.ZprecTot as abap.dec(23,2) ) )
-            as zde_precio_total ) as ZprecTot,
+            as abap.curr(23,2) ) as ZprecTot,   // zde_precio_total (DEC 11,2) se desborda
 
       /* ===== Aprobaciones ===== */
       @EndUserText.label: 'Aprobador 1'
