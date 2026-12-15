@@ -56,7 +56,8 @@ define view entity ZI_REP_APR_CONT_DET
       // Documento de material 101 leído del historial del pedido
       // (funciona también para consecutivos antiguos)
       We.DocMaterial        as DocMaterial,
-      Ses.HojaServicio      as HojaServicio,
+      // Sin ceros a la izquierda (0000000744 -> 744)
+      cast( ltrim( Ses.HojaServicio, '0' ) as abap.char(10) ) as HojaServicio,
 
       Det.createdby         as CreatedBy,
       Det.createdat         as CreatedAt,
