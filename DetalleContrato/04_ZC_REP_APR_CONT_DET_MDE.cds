@@ -3,7 +3,7 @@
                   typeNamePlural: 'Detalle del contrato',
                   title:       { type: #STANDARD, value: 'Material' },
                   description: { type: #STANDARD, value: 'NombreMaterial' } }
-@UI.presentationVariant: [{ sortOrder: [{ by: 'PoItem',    direction: #ASC },
+@UI.presentationVariant: [{ sortOrder: [{ by: 'PosicionPedido', direction: #ASC },
                                         { by: 'SerialNum', direction: #ASC }],
                             visualizations: [{ type: #AS_LINEITEM }] }]
 annotate entity ZC_REP_APR_CONT_DET with
@@ -31,7 +31,7 @@ annotate entity ZC_REP_APR_CONT_DET with
 
   @UI.lineItem:       [{ position: 50, importance: #HIGH, label: 'Pos. pedido' }]
   @UI.identification: [{ position: 50, label: 'Pos. pedido' }]
-  PoItem;
+  PosicionPedido;
 
   @UI.lineItem:       [{ position: 60, importance: #HIGH }]
   @UI.identification: [{ position: 60 }]
@@ -54,8 +54,8 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.identification: [{ position: 100, label: 'Pos. contrato' }]
   Ebelp;
 
-  @UI.identification: [{ position: 105 }]
-  PosicionPedido;
+  @UI.identification: [{ position: 105, label: 'Pos. detalle' }]
+  PoItem;
 
   @UI.identification: [{ position: 110, label: 'Imputación' }]
   SerialNum;
