@@ -1,19 +1,16 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Contratos mixtos - Hoja de servicio por posición'
 @Metadata.ignorePropagatedAnnotations: true
-// Última hoja de entrada de servicio (SES) por posición del pedido.
-// Historial de pedido: tipo de operación 9 = Hoja de entrada de servicio
-// (categoría D). Se filtra por cualquiera de los dos para cubrir SES clásica y lean.
+// Última hoja de entrada de servicio por posición del pedido.
+// Se lee de la hoja de servicio (lean services) con la vista liberada
+// I_ServiceEntrySheetItemAPI01 (Tier 1), no del historial del pedido.
 define view entity ZI_REP_APR_CONT_HIST_SES
-  as select from I_PurchaseOrderHistoryAPI01
+  as select from I_ServiceEntrySheetItemAPI01
 {
   key PurchaseOrder,
   key PurchaseOrderItem,
-      max( PurchasingHistoryDocument ) as HojaServicio
+      max( ServiceEntrySheet ) as HojaServicio
 }
-where
-     PurchasingHistoryDocumentType = '9'
-  or PurchasingHistoryCategory     = 'D'
 group by
   PurchaseOrder,
   PurchaseOrderItem
