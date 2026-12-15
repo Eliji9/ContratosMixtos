@@ -12,6 +12,7 @@ se leen del historial del pedido (`I_PurchaseOrderHistoryAPI01`), también para 
 | 2 | `ZCL_MIG_OC_CONTRATOS_MIXTOS` | Clase | Quitar el `UPDATE` de documentos (si se agregó) | — |
 | 3 | `ZI_REP_APR_CONT_HIST_WE` | Data Definition | Nuevo | DetalleContrato/06 |
 | 4b | `ZI_REP_APR_CONT_DET_BASE` | Data Definition | Nuevo (pos. pedido = PO_ITEM / 10) | DetalleContrato/08 |
+| 4 | `ZI_REP_APR_CONT_HIST_SES` | Data Definition | Nuevo (hoja de servicio por posición) | DetalleContrato/07 |
 | 5 | `ZI_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/02 |
 | 6 | `ZC_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/03 |
 | 7 | `ZC_REP_APR_CONT_DET` | Metadata Extension | Nuevo / reemplazar | DetalleContrato/04 |

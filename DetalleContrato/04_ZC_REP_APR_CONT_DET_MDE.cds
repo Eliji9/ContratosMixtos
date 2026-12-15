@@ -1,110 +1,105 @@
 @Metadata.layer: #CUSTOMER
 @UI.headerInfo: { typeName: 'Posición',
                   typeNamePlural: 'Detalle del contrato',
-                  title:       { type: #STANDARD, value: 'Ebelp' },
-                  description: { type: #STANDARD, value: 'TipoImputacion' } }
-@UI.presentationVariant: [{ sortOrder: [{ by: 'Ebelp',     direction: #ASC },
+                  title:       { type: #STANDARD, value: 'Material' },
+                  description: { type: #STANDARD, value: 'NombreMaterial' } }
+@UI.presentationVariant: [{ sortOrder: [{ by: 'PoItem',    direction: #ASC },
                                         { by: 'SerialNum', direction: #ASC }],
                             visualizations: [{ type: #AS_LINEITEM }] }]
 annotate entity ZC_REP_APR_CONT_DET with
 {
   @UI.facet: [{ id: 'idDetallePos', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
                 label: 'Detalle de la posición', position: 10 }]
-  @UI.hidden: true
-  Consecutivo;
 
-  @UI.hidden: true
-  Pais;
+  /* ===== Columnas por defecto de la tabla (en este orden) ===== */
 
-  @UI.lineItem:       [{ position: 10, importance: #HIGH, label: 'Pos. contrato' }]
-  @UI.identification: [{ position: 10, label: 'Pos. contrato' }]
-  Ebelp;
+  @UI.lineItem:       [{ position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  Contrato;
 
-  @UI.hidden: true
-  Posicion;
+  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  PedidoCompra;
 
-  @UI.lineItem:       [{ position: 12, importance: #HIGH }]
-  @UI.identification: [{ position: 12 }]
+  @UI.lineItem:       [{ position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 30 }]
   Material;
 
-  @UI.lineItem:       [{ position: 14, importance: #HIGH }]
-  @UI.identification: [{ position: 14 }]
+  @UI.lineItem:       [{ position: 40, importance: #HIGH }]
+  @UI.identification: [{ position: 40 }]
   NombreMaterial;
 
-  @UI.lineItem:       [{ position: 20, importance: #LOW, label: 'Pos. pedido' }]
-  @UI.identification: [{ position: 20, label: 'Pos. pedido' }]
+  @UI.lineItem:       [{ position: 50, importance: #HIGH, label: 'Pos. pedido' }]
+  @UI.identification: [{ position: 50, label: 'Pos. pedido' }]
   PoItem;
-
-  @UI.hidden: true
-  SubItem;
-
-  @UI.lineItem:       [{ position: 30, importance: #LOW, label: 'Imputación' }]
-  @UI.identification: [{ position: 30, label: 'Imputación' }]
-  SerialNum;
-
-  @UI.lineItem:       [{ position: 40, importance: #MEDIUM }]
-  @UI.identification: [{ position: 40 }]
-  TipoImputacion;
-
-  @UI.lineItem:       [{ position: 50, importance: #LOW }]
-  @UI.identification: [{ position: 50 }]
-  Distribucion;
 
   @UI.lineItem:       [{ position: 60, importance: #HIGH }]
   @UI.identification: [{ position: 60 }]
+  DocMaterial;
+
+  @UI.lineItem:       [{ position: 70, importance: #HIGH }]
+  @UI.identification: [{ position: 70 }]
+  HojaServicio;
+
+  @UI.lineItem:       [{ position: 80, importance: #HIGH }]
+  @UI.identification: [{ position: 80 }]
   Cantidad;
 
-  @UI.hidden: true
-  UnitField;
-
-  @UI.lineItem:       [{ position: 70, importance: #MEDIUM }]
-  @UI.identification: [{ position: 70 }]
-  Precio;
-
-  @UI.hidden: true
-  Moneda;
-
-  @UI.lineItem:       [{ position: 80, importance: #LOW }]
-  @UI.identification: [{ position: 80 }]
-  Iva;
-
-  @UI.lineItem:       [{ position: 90, importance: #MEDIUM }]
+  @UI.lineItem:       [{ position: 90, importance: #HIGH }]
   @UI.identification: [{ position: 90 }]
   CentroCostos;
 
-  @UI.lineItem:       [{ position: 100, importance: #LOW }]
-  @UI.identification: [{ position: 100 }]
-  IndicadorPep;
+  /* ===== Solo en el detalle de la posición (se pueden agregar con ⚙) ===== */
 
-  @UI.identification: [{ position: 110 }]
-  NumSolped;
+  @UI.identification: [{ position: 100, label: 'Pos. contrato' }]
+  Ebelp;
 
-  @UI.identification: [{ position: 120 }]
-  NumPosSolped;
-
-  @UI.identification: [{ position: 130 }]
-  Contrato;
-
-  @UI.identification: [{ position: 135 }]
-  PedidoCompra;
-
-  @UI.identification: [{ position: 136 }]
+  @UI.identification: [{ position: 105 }]
   PosicionPedido;
 
-  // Documento de material (entrada 101: MIGO o la generada por la hoja de servicio)
-  @UI.lineItem:       [{ position: 140, importance: #HIGH }]
-  @UI.identification: [{ position: 140 }]
-  DocMaterial;
+  @UI.identification: [{ position: 110, label: 'Imputación' }]
+  SerialNum;
 
+  @UI.identification: [{ position: 120 }]
+  TipoImputacion;
+
+  @UI.identification: [{ position: 130 }]
+  Distribucion;
+
+  @UI.identification: [{ position: 140 }]
+  Precio;
+
+  @UI.identification: [{ position: 150 }]
+  Iva;
+
+  @UI.identification: [{ position: 160 }]
+  IndicadorPep;
+
+  @UI.identification: [{ position: 170 }]
+  NumSolped;
+
+  @UI.identification: [{ position: 180 }]
+  NumPosSolped;
+
+  /* ===== Técnicos ===== */
+  @UI.hidden: true
+  Consecutivo;
+  @UI.hidden: true
+  Pais;
+  @UI.hidden: true
+  Posicion;
+  @UI.hidden: true
+  SubItem;
+  @UI.hidden: true
+  UnitField;
+  @UI.hidden: true
+  Moneda;
   @UI.hidden: true
   CreatedBy;
-
   @UI.hidden: true
   CreatedAt;
-
   @UI.hidden: true
   LastChangedBy;
-
   @UI.hidden: true
   LastChangedAt;
 }
