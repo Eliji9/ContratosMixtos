@@ -49,6 +49,14 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.identification: [{ position: 90 }]
   CentroCostos;
 
+  @UI.lineItem:       [{ position: 95, importance: #HIGH }]
+  @UI.identification: [{ position: 95 }]
+  Precio;
+
+  @UI.lineItem:       [{ position: 97, importance: #HIGH }]
+  @UI.identification: [{ position: 97 }]
+  PrecioTotal;
+
   /* ===== Solo en el detalle de la posición (se pueden agregar con ⚙) ===== */
 
   @UI.identification: [{ position: 100, label: 'Pos. contrato' }]
@@ -66,8 +74,6 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.identification: [{ position: 130 }]
   Distribucion;
 
-  @UI.identification: [{ position: 140 }]
-  Precio;
 
   @UI.identification: [{ position: 150 }]
   Iva;

@@ -6,6 +6,9 @@ define root view entity ZR_REP_APR_CONT
   as select from ZR_TMM_H_COT
     // NUEVO: resumen + último error de los jobs (OC / HES / MIGO 101)
     left outer to one join ZI_CON_MIX_LOG_ULT as _Ult on _Ult.ZcontConsec = ZR_TMM_H_COT.ZcontConsec
+    // NUEVO: precio total = suma de (cantidad x precio del pedido) de las posiciones
+    left outer to one join ZI_REP_APR_CONT_DET_TOT as _Tot on  _Tot.Consecutivo = ZR_TMM_H_COT.ZcontConsec
+                                                          and _Tot.Pais        = ZR_TMM_H_COT.Land1
 
   // association to ZZ1_APROBADORES_CONTRATOS as _ACont
   //   on  _ACont.usuarioescaneo = ZR_TMM_H_COT.Suser
@@ -55,9 +58,11 @@ define root view entity ZR_REP_APR_CONT
       @Semantics.amount.currencyCode: 'Waers'
       ZR_TMM_H_COT.ZprecUni,
 
+      // Suma de las posiciones; si aún no hay pedido, el valor guardado en la tabla
       @EndUserText.label: 'Precio total'
       @Semantics.amount.currencyCode: 'Waers'
-      ZR_TMM_H_COT.ZprecTot,
+      cast( coalesce( _Tot.PrecioTotal, cast( ZR_TMM_H_COT.ZprecTot as abap.dec(23,2) ) )
+            as zde_precio_total ) as ZprecTot,
 
       /* ===== Aprobaciones ===== */
       @EndUserText.label: 'Aprobador 1'

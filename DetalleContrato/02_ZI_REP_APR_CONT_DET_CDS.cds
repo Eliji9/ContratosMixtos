@@ -36,9 +36,19 @@ define view entity ZI_REP_APR_CONT_DET
       Det.unit_field        as UnitField,
       @Semantics.quantity.unitOfMeasure: 'UnitField'
       Det.cantidad          as Cantidad,
-      Det.moneda            as Moneda,
+      // Precio de la posición del pedido (I_PurchaseOrderItemAPI01)
+      PoItm.DocumentCurrency as Moneda,
       @Semantics.amount.currencyCode: 'Moneda'
-      Det.precio            as Precio,
+      PoItm.NetPriceAmount   as Precio,
+
+      // Precio total de la posición = cantidad x precio / unidad de precio
+      @Semantics.amount.currencyCode: 'Moneda'
+      cast( division( cast( Det.cantidad as abap.dec(15,3) )
+                      * cast( PoItm.NetPriceAmount as abap.dec(13,2) ),
+                      case when PoItm.NetPriceQuantity is null or PoItm.NetPriceQuantity = 0
+                           then cast( 1 as abap.dec(13,3) )
+                           else cast( PoItm.NetPriceQuantity as abap.dec(13,3) ) end,
+                      2 ) as abap.curr(23,2) ) as PrecioTotal,
       Det.iva               as Iva,
       Det.centro_costos     as CentroCostos,
       Det.indicador_pep     as IndicadorPep,

@@ -25,6 +25,9 @@ define view entity ZC_REP_APR_CONT_DET
       @EndUserText.label: 'Precio'
       @Semantics.amount.currencyCode: 'Moneda'
       Precio,
+      @EndUserText.label: 'Precio total'
+      @Semantics.amount.currencyCode: 'Moneda'
+      PrecioTotal,
       @EndUserText.label: 'Ind. impuestos'
       Iva,
       @EndUserText.label: 'Centro de costos'

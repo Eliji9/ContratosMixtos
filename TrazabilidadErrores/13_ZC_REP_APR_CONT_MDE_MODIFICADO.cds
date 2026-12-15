@@ -205,15 +205,8 @@ annotate entity ZC_REP_APR_CONT with
   } ]
   Menge;
 
-  @UI.lineItem: [ {
-    position: 90 ,
-    importance: #MEDIUM,
-    label: 'Precio Unitario'
-  } ]
-  @UI.identification: [ {
-    position: 90 ,
-    label: 'Precio Unitario'
-  } ]
+  // Oculto: el precio es por posición (ver "Detalle del contrato")
+  @UI.hidden: true
   ZprecUni;
 
   @UI.lineItem: [ {
