@@ -13,6 +13,6 @@ por eso los campos se agregan en las vistas de interfaz `ZI_APROB_*`.
 | 5 | `ZC_APROB_CON_MIX_DETAIL` | Data Definition | Reemplazar | 03 |
 | 6 | `ZC_APROB_CON_MIX` | Data Definition | Reemplazar | 04 |
 | 7 | `ZC_APROB_CON_MIX_DETAIL` | Metadata Extension | Reemplazar | 05 |
-| 8 | `ZC_APROB_CON_MIX` | Metadata Extension | Agregar bloque | 06 |
+| 8 | MDE de `ZI_APROB_CON_MIX` (cabecera) | Metadata Extension | Reemplazar | 06 |
 
 Pasos 3-6 se activan juntos (Activate All): son padre e hijo de la composición.
