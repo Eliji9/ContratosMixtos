@@ -12,7 +12,7 @@ define view entity ZI_REP_APR_CONT_DET
     // EBELP del detalle es la posición del CONTRATO; la del pedido es PO_ITEM / 10.
     left outer to one join I_PurchaseOrderItemAPI01 as PoItm on  PoItm.PurchaseOrder     = Cab.ebeln
                                                             and PoItm.PurchaseOrderItem = Det.PosPedido
-    // Posición del contrato (Tier 1): respaldo de material/texto cuando aún no hay pedido
+    // Posición del contrato (Tier 1): respaldo de precio, material y texto cuando aún no hay pedido
     left outer to one join I_PurchaseContractItem   as Ctr   on  Ctr.PurchaseContract     = Cab.konnr
                                                             and Ctr.PurchaseContractItem = Det.ebelp
     // Nombre del material en el idioma del usuario (Tier 1: I_ProductText)
@@ -39,26 +39,36 @@ define view entity ZI_REP_APR_CONT_DET
       Det.unit_field        as UnitField,
       @Semantics.quantity.unitOfMeasure: 'UnitField'
       Det.cantidad          as Cantidad,
-      // Precio: el del pedido; si aún no hay pedido (OC con error), el de la tabla de detalle
+      // Precio: 1) pedido; 2) sin pedido, tabla de detalle si <> 0; 3) si es 0, contrato
       cast( coalesce( PoItm.DocumentCurrency, Det.moneda ) as waers ) as Moneda,
 
       @Semantics.amount.currencyCode: 'Moneda'
-      cast( case when PoItm.PurchaseOrder is null
+      cast( case when PoItm.PurchaseOrder is not null
+                 then cast( PoItm.NetPriceAmount as abap.dec(13,2) )
+                 when Det.precio is not null and Det.precio <> 0
                  then cast( Det.precio as abap.dec(13,2) )
-                 else cast( PoItm.NetPriceAmount as abap.dec(13,2) )
+                 else cast( coalesce( cast( Ctr.ContractNetPriceAmount as abap.dec(13,2) ), 0 ) as abap.dec(13,2) )
             end as abap.curr(13,2) ) as Precio,
 
-      // Precio total de la posición
+      // Precio total de la posición (misma prioridad)
       @Semantics.amount.currencyCode: 'Moneda'
-      cast( case when PoItm.PurchaseOrder is null
-                 // Sin pedido: cantidad x precio de la tabla de detalle
-                 then cast( Det.cantidad as abap.dec(15,3) ) * cast( coalesce( cast( Det.precio as abap.dec(13,2) ), 0 ) as abap.dec(13,2) )
-                 // Con pedido: cantidad x precio / unidad de precio
-                 else division( cast( Det.cantidad as abap.dec(15,3) )
+      cast( case when PoItm.PurchaseOrder is not null
+                 // Pedido: cantidad x precio / unidad de precio
+                 then division( cast( Det.cantidad as abap.dec(15,3) )
                                 * cast( PoItm.NetPriceAmount as abap.dec(13,2) ),
                                 case when PoItm.NetPriceQuantity is null or PoItm.NetPriceQuantity = 0
                                      then cast( 1 as abap.dec(13,3) )
                                      else cast( PoItm.NetPriceQuantity as abap.dec(13,3) ) end,
+                                2 )
+                 // Tabla de detalle: cantidad x precio
+                 when Det.precio is not null and Det.precio <> 0
+                 then cast( Det.cantidad as abap.dec(15,3) ) * cast( Det.precio as abap.dec(13,2) )
+                 // Contrato: cantidad x precio / unidad de precio
+                 else division( cast( Det.cantidad as abap.dec(15,3) )
+                                * cast( coalesce( cast( Ctr.ContractNetPriceAmount as abap.dec(13,2) ), 0 ) as abap.dec(13,2) ),
+                                case when Ctr.NetPriceQuantity is null or Ctr.NetPriceQuantity = 0
+                                     then cast( 1 as abap.dec(13,3) )
+                                     else cast( Ctr.NetPriceQuantity as abap.dec(13,3) ) end,
                                 2 )
             end as abap.curr(23,2) ) as PrecioTotal,
       Det.iva               as Iva,
