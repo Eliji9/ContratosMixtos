@@ -68,14 +68,16 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.identification: [{ position: 110, label: 'Imputación' }]
   SerialNum;
 
-  @UI.identification: [{ position: 120 }]
+  @UI.lineItem:       [{ position: 93, importance: #HIGH, label: 'Tipo imputación' }]
+  @UI.identification: [{ position: 93, label: 'Tipo imputación' }]
   TipoImputacion;
 
   @UI.identification: [{ position: 130 }]
   Distribucion;
 
 
-  @UI.identification: [{ position: 150 }]
+  @UI.lineItem:       [{ position: 92, importance: #HIGH, label: 'Ind. impuestos' }]
+  @UI.identification: [{ position: 92, label: 'Ind. impuestos' }]
   Iva;
 
   @UI.identification: [{ position: 160 }]
