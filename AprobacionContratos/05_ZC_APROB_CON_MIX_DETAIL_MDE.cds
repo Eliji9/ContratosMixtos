@@ -11,11 +11,15 @@ annotate entity ZC_APROB_CON_MIX_DETAIL with
   @UI.facet: [{ id: 'idDetallePos', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
                 label: 'Detalle de la posición', position: 10 }]
 
-  /* ===== Columnas por defecto (mismo orden que el reporte de estatus) ===== */
+  /* ===== Columnas por defecto (en este orden) ===== */
 
   @UI.lineItem:       [{ position: 10, importance: #HIGH, label: 'Contrato' }]
   @UI.identification: [{ position: 10, label: 'Contrato' }]
   PurchaseContractNumber;
+
+  @UI.lineItem:       [{ position: 15, importance: #HIGH, label: 'Posición' }]
+  @UI.identification: [{ position: 15, label: 'Posición' }]
+  PosItemContrato;
 
   @UI.lineItem:       [{ position: 20, importance: #HIGH, label: 'Material' }]
   @UI.identification: [{ position: 20, label: 'Material' }]
@@ -33,6 +37,14 @@ annotate entity ZC_APROB_CON_MIX_DETAIL with
   @UI.identification: [{ position: 50, label: 'Centro de costos' }]
   CentroCostos;
 
+  @UI.lineItem:       [{ position: 52, importance: #HIGH, label: 'Tipo imputación' }]
+  @UI.identification: [{ position: 52, label: 'Tipo imputación' }]
+  TipoImputacion;
+
+  @UI.lineItem:       [{ position: 54, importance: #HIGH, label: 'Ind. impuestos' }]
+  @UI.identification: [{ position: 54, label: 'Ind. impuestos' }]
+  Iva;
+
   @UI.lineItem:       [{ position: 60, importance: #HIGH, label: 'Precio' }]
   @UI.identification: [{ position: 60, label: 'Precio' }]
   PrecioPosicion;
@@ -43,20 +55,11 @@ annotate entity ZC_APROB_CON_MIX_DETAIL with
 
   /* ===== Solo en el detalle de la posición ===== */
 
-  @UI.identification: [{ position: 100, label: 'Pos. contrato' }]
-  PosItemContrato;
-
   @UI.identification: [{ position: 110, label: 'Imputación' }]
   Posicion;
 
-  @UI.identification: [{ position: 120, label: 'Tipo imputación' }]
-  TipoImputacion;
-
   @UI.identification: [{ position: 130, label: 'Distribución' }]
   Distribucion;
-
-  @UI.identification: [{ position: 140, label: 'Ind. impuestos' }]
-  Iva;
 
   @UI.identification: [{ position: 150, label: 'Elemento PEP' }]
   IndicadorPep;
