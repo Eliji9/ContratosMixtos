@@ -1,0 +1,16 @@
+=====================================================================
+ ZI_APROB_CON_MIX (cabecera, interfaz) – 2 BLOQUES A AGREGAR
+ (No tengo el archivo completo; si me lo pasas te lo devuelvo entero.)
+=====================================================================
+
+-- 1) Junto a las demás asociaciones (después de la de _UserApr2):
+
+  // NUEVO: precio total = suma de las posiciones
+  association [0..1] to ZI_APROB_CON_MIX_TOT as _Tot
+    on _Tot.Consecutivo = Header.ZcontConsec
+
+-- 2) En la lista de campos, por ejemplo después de Header.observaciones:
+
+      _Tot.Moneda      as MonedaTotal,
+      @Semantics.amount.currencyCode: 'MonedaTotal'
+      _Tot.PrecioTotal as PrecioTotal,
