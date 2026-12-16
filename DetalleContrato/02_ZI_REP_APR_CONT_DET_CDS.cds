@@ -3,23 +3,20 @@
 @Metadata.ignorePropagatedAnnotations: true
 /*+[hideWarning] { "IDS" : [ "CARDINALITY_CHECK" ] } */
 define view entity ZI_REP_APR_CONT_DET
-  as select from ZI_REP_APR_CONT_DET_BASE as Det
-
-    // Cabecera: aquí está el pedido de compra real (en el detalle EBELN es el contrato)
-    left outer to one join ztmm_h_cot              as Cab on  Cab.zcont_consec = Det.consecutivo
+  as select from ZI_REP_APR_CONT_DET_POS as Det
 
     // Posición del pedido (Tier 1: I_PurchaseOrderItemAPI01).
-    // EBELP del detalle es la posición del CONTRATO; la del pedido es PO_ITEM / 10.
-    left outer to one join I_PurchaseOrderItemAPI01 as PoItm on  PoItm.PurchaseOrder     = Cab.ebeln
+    // Posición ya resuelta en ZI_REP_APR_CONT_DET_POS (nuevos y antiguos).
+    left outer to one join I_PurchaseOrderItemAPI01 as PoItm on  PoItm.PurchaseOrder     = Det.PedidoCompra
                                                             and PoItm.PurchaseOrderItem = Det.PosPedido
     // Nombre del material en el idioma del usuario (Tier 1: I_ProductText)
     left outer to one join I_ProductText            as Txt   on  Txt.Product  = PoItm.Material
                                                             and Txt.Language = $session.system_language
 
     // Historial del pedido (Tier 1: I_PurchaseOrderHistoryAPI01)
-    left outer to one join ZI_REP_APR_CONT_HIST_WE  as We  on  We.PurchaseOrder     = Cab.ebeln
+    left outer to one join ZI_REP_APR_CONT_HIST_WE  as We  on  We.PurchaseOrder     = Det.PedidoCompra
                                                           and We.PurchaseOrderItem = Det.PosPedido
-    left outer to one join ZI_REP_APR_CONT_HIST_SES as Ses on  Ses.PurchaseOrder     = Cab.ebeln
+    left outer to one join ZI_REP_APR_CONT_HIST_SES as Ses on  Ses.PurchaseOrder     = Det.PedidoCompra
                                                           and Ses.PurchaseOrderItem = Det.PosPedido
 {
       // Llave técnica: todos los campos de posición/imputación
@@ -55,7 +52,7 @@ define view entity ZI_REP_APR_CONT_DET
       Det.num_solped        as NumSolped,
       Det.num_pos_solped    as NumPosSolped,
       Det.ebeln             as Contrato,
-      Cab.ebeln             as PedidoCompra,
+      Det.PedidoCompra             as PedidoCompra,
       Det.PosPedido         as PosicionPedido,
 
       // Material de la posición del pedido; si no tiene texto en el idioma
