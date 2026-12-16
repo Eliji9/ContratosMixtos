@@ -3,7 +3,7 @@
                   typeNamePlural: 'Detalle del contrato',
                   title:       { type: #STANDARD, value: 'Material' },
                   description: { type: #STANDARD, value: 'NombreMaterial' } }
-@UI.presentationVariant: [{ sortOrder: [{ by: 'PosicionPedido', direction: #ASC },
+@UI.presentationVariant: [{ sortOrder: [{ by: 'PoItem', direction: #ASC },
                                         { by: 'SerialNum', direction: #ASC }],
                             visualizations: [{ type: #AS_LINEITEM }] }]
 annotate entity ZC_REP_APR_CONT_DET with
@@ -17,9 +17,17 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.identification: [{ position: 10 }]
   Contrato;
 
-  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
-  @UI.identification: [{ position: 20 }]
+  @UI.lineItem:       [{ position: 12, importance: #HIGH, label: 'Pos. contrato' }]
+  @UI.identification: [{ position: 12, label: 'Pos. contrato' }]
+  Ebelp;
+
+  @UI.lineItem:       [{ position: 14, importance: #HIGH }]
+  @UI.identification: [{ position: 14 }]
   PedidoCompra;
+
+  @UI.lineItem:       [{ position: 16, importance: #HIGH, label: 'Pos. pedido' }]
+  @UI.identification: [{ position: 16, label: 'Pos. pedido' }]
+  PosicionPedido;
 
   @UI.lineItem:       [{ position: 30, importance: #HIGH }]
   @UI.identification: [{ position: 30 }]
@@ -28,10 +36,6 @@ annotate entity ZC_REP_APR_CONT_DET with
   @UI.lineItem:       [{ position: 40, importance: #HIGH }]
   @UI.identification: [{ position: 40 }]
   NombreMaterial;
-
-  @UI.lineItem:       [{ position: 50, importance: #HIGH, label: 'Pos. pedido' }]
-  @UI.identification: [{ position: 50, label: 'Pos. pedido' }]
-  PosicionPedido;
 
   @UI.lineItem:       [{ position: 60, importance: #HIGH }]
   @UI.identification: [{ position: 60 }]
@@ -58,9 +62,6 @@ annotate entity ZC_REP_APR_CONT_DET with
   PrecioTotal;
 
   /* ===== Solo en el detalle de la posición (se pueden agregar con ⚙) ===== */
-
-  @UI.identification: [{ position: 100, label: 'Pos. contrato' }]
-  Ebelp;
 
   @UI.identification: [{ position: 105, label: 'Pos. detalle' }]
   PoItem;

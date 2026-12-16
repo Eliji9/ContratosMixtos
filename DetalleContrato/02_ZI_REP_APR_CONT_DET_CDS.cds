@@ -12,6 +12,9 @@ define view entity ZI_REP_APR_CONT_DET
     // EBELP del detalle es la posición del CONTRATO; la del pedido es PO_ITEM / 10.
     left outer to one join I_PurchaseOrderItemAPI01 as PoItm on  PoItm.PurchaseOrder     = Cab.ebeln
                                                             and PoItm.PurchaseOrderItem = Det.PosPedido
+    // Posición del contrato (Tier 1): respaldo de material/texto cuando aún no hay pedido
+    left outer to one join I_PurchaseContractItem   as Ctr   on  Ctr.PurchaseContract     = Cab.konnr
+                                                            and Ctr.PurchaseContractItem = Det.ebelp
     // Nombre del material en el idioma del usuario (Tier 1: I_ProductText)
     left outer to one join I_ProductText            as Txt   on  Txt.Product  = PoItm.Material
                                                             and Txt.Language = $session.system_language
@@ -36,19 +39,28 @@ define view entity ZI_REP_APR_CONT_DET
       Det.unit_field        as UnitField,
       @Semantics.quantity.unitOfMeasure: 'UnitField'
       Det.cantidad          as Cantidad,
-      // Precio de la posición del pedido (I_PurchaseOrderItemAPI01)
-      PoItm.DocumentCurrency as Moneda,
-      @Semantics.amount.currencyCode: 'Moneda'
-      PoItm.NetPriceAmount   as Precio,
+      // Precio: el del pedido; si aún no hay pedido (OC con error), el de la tabla de detalle
+      cast( coalesce( PoItm.DocumentCurrency, Det.moneda ) as waers ) as Moneda,
 
-      // Precio total de la posición = cantidad x precio / unidad de precio
       @Semantics.amount.currencyCode: 'Moneda'
-      cast( division( cast( Det.cantidad as abap.dec(15,3) )
-                      * cast( PoItm.NetPriceAmount as abap.dec(13,2) ),
-                      case when PoItm.NetPriceQuantity is null or PoItm.NetPriceQuantity = 0
-                           then cast( 1 as abap.dec(13,3) )
-                           else cast( PoItm.NetPriceQuantity as abap.dec(13,3) ) end,
-                      2 ) as abap.curr(23,2) ) as PrecioTotal,
+      cast( case when PoItm.PurchaseOrder is null
+                 then cast( Det.precio as abap.dec(13,2) )
+                 else cast( PoItm.NetPriceAmount as abap.dec(13,2) )
+            end as abap.curr(13,2) ) as Precio,
+
+      // Precio total de la posición
+      @Semantics.amount.currencyCode: 'Moneda'
+      cast( case when PoItm.PurchaseOrder is null
+                 // Sin pedido: cantidad x precio de la tabla de detalle
+                 then cast( Det.cantidad as abap.dec(15,3) ) * cast( coalesce( cast( Det.precio as abap.dec(13,2) ), 0 ) as abap.dec(13,2) )
+                 // Con pedido: cantidad x precio / unidad de precio
+                 else division( cast( Det.cantidad as abap.dec(15,3) )
+                                * cast( PoItm.NetPriceAmount as abap.dec(13,2) ),
+                                case when PoItm.NetPriceQuantity is null or PoItm.NetPriceQuantity = 0
+                                     then cast( 1 as abap.dec(13,3) )
+                                     else cast( PoItm.NetPriceQuantity as abap.dec(13,3) ) end,
+                                2 )
+            end as abap.curr(23,2) ) as PrecioTotal,
       Det.iva               as Iva,
       Det.centro_costos     as CentroCostos,
       Det.indicador_pep     as IndicadorPep,
@@ -56,12 +68,16 @@ define view entity ZI_REP_APR_CONT_DET
       Det.num_pos_solped    as NumPosSolped,
       Det.ebeln             as Contrato,
       Cab.ebeln             as PedidoCompra,
-      Det.PosPedido         as PosicionPedido,
+      // Vacía si aún no hay pedido
+      case when PoItm.PurchaseOrder is null then cast( '00000' as abap.numc(5) )
+           else Det.PosPedido end as PosicionPedido,
 
       // Material de la posición del pedido; si no tiene texto en el idioma
       // del usuario se muestra el texto de la posición del pedido
-      PoItm.Material        as Material,
-      cast( coalesce( Txt.ProductName, PoItm.PurchaseOrderItemText ) as abap.char(40) ) as NombreMaterial,
+      // Sin pedido: material y texto de la posición del contrato
+      coalesce( PoItm.Material, Ctr.Material ) as Material,
+      cast( coalesce( coalesce( Txt.ProductName, PoItm.PurchaseOrderItemText ), Ctr.PurchaseContractItemText )
+            as abap.char(40) ) as NombreMaterial,
 
       // Documento de material 101 leído del historial del pedido
       // (funciona también para consecutivos antiguos)
