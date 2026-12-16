@@ -37,6 +37,8 @@ define root view entity ZC_APROB_CON_MIX
 
       /* ===== NUEVO: viene de ZI_APROB_CON_MIX ===== */
       MonedaTotal,
+      // Obligatorio aquí: la vista tiene ignorePropagatedAnnotations: true
+      @Semantics.amount.currencyCode: 'MonedaTotal'
       PrecioTotal,
 
       _DETAILS : redirected to composition child ZC_APROB_CON_MIX_DETAIL
