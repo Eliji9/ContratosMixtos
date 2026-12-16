@@ -13,8 +13,6 @@ se leen del historial del pedido (`I_PurchaseOrderHistoryAPI01`), también para 
 | 3 | `ZI_REP_APR_CONT_HIST_WE` | Data Definition | Nuevo | DetalleContrato/06 |
 | 4b | `ZI_REP_APR_CONT_DET_BASE` | Data Definition | Nuevo (pos. pedido = PO_ITEM / 10) | DetalleContrato/08 |
 | 4 | `ZI_REP_APR_CONT_HIST_SES` | Data Definition | Nuevo (hoja de servicio por posición) | DetalleContrato/07 |
-| 4c | `ZI_REP_APR_CONT_POS_CTR` | Data Definition | Nuevo (respaldo por pos. contrato) | DetalleContrato/10 |
-| 4d | `ZI_REP_APR_CONT_DET_POS` | Data Definition | Nuevo (resuelve pos. pedido) | DetalleContrato/11 |
 | 5 | `ZI_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/02 |
 | 5b | `ZI_REP_APR_CONT_DET_TOT` | Data Definition | Nuevo (suma del precio total) | DetalleContrato/09 |
 | 6 | `ZC_REP_APR_CONT_DET` | Data Definition | Nuevo / reemplazar | DetalleContrato/03 |
